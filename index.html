@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Best Wi-Fi — KIIT campus finder</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="brand">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h1>Best Wi-Fi</h1>
+    </div>
+    <p class="tagline">Where on KIIT campus will your connection actually hold up? Pick a goal — spots are ranked for it, live.</p>
+
+    <h2>1 · What are you doing?</h2>
+    <div class="goals" id="goals"></div>
+
+    <h2>2 · Where are you now?</h2>
+    <select id="building" aria-label="Your current building"></select>
+
+    <h2>💡 Campus insight</h2>
+    <div class="insight" id="insight">Reading the campus data…</div>
+
+    <h2>3 · 📶 Your connection — which network?</h2>
+    <div class="conn" id="connCard" aria-live="polite"></div>
+    <p class="net-label">Tap the network you're on now:</p>
+    <div class="net-grid" id="networkPicker" role="group" aria-label="Which network are you connected to?"></div>
+    <p class="net-note">KIIT Wi-Fi is selected by default. Browsers can't read the Wi-Fi name (SSID), so if you're on another network tap it once — we remember it on this device and tag every report you submit.</p>
+    <button class="test-cta" id="openTest">📍 Test my spot</button>
+    <p class="side-note">Reached a spot? Test it — your browser measures the connection you're on, you rate it, and the spot's averages update for everyone on this device. Mobile-data reports are tagged and never change the Wi-Fi averages.</p>
+    <button class="linkish" id="toggleFallback">Preview iPhone / Safari fallback</button><br>
+    <button class="linkish" id="resetData">Reset to sample data</button>
+  </aside>
+
+  <main>
+    <div class="net-banner unconfirmed" id="networkBanner" aria-live="polite"></div>
+    <div class="fallback" id="fallbackBanner" role="alert"></div>
+
+    <div class="strip" id="buildingStrip" aria-label="Building overview"></div>
+
+    <div class="head-row">
+      <h2 id="rankTitle">Best spots near you</h2>
+      <p id="rankSub"></p>
+    </div>
+    <p class="weights" id="weightsLine"></p>
+
+    <section class="top-pick" id="topPick" aria-live="polite"></section>
+    <div class="grid" id="grid"></div>
+
+    <details class="notes">
+      <summary>🎤 Presenter notes — demo script, checks &amp; README</summary>
+      <div class="body">
+        <h3>How to run</h3>
+        <p>Open this page in Chrome on the laptop (best for the live connection reading). No login, no install. Everything works offline after first load except the live connection reading itself.</p>
+        <h3>60-second demo script</h3>
+        <ol>
+          <li><b>Pick 🎮 Gaming</b> (building: Campus 14). Point at #1 — lowest ping wins, not highest speed. Read its reason line out loud.</li>
+          <li><b>Switch to ⬇️ Download big file.</b> The ranking reshuffles — now raw Mbps leads and a different spot tops the list. Same data, different goal, different answer.</li>
+          <li><b>Click any spot card.</b> Show best-for tags, speed by time of day, report count, and the score breakdown.</li>
+          <li><b>Show “Your connection — which network?”</b> in the sidebar and the banner on top: <b>KIIT Wi-Fi is selected by default</b>, and it says plainly whether you're on KIIT Wi-Fi or another network. Tap a different network once if needed (KIIT Wi-Fi / Hostel Wi-Fi / Public Wi-Fi (e.g. RailWire) / General / home Wi-Fi / Mobile data / Other) — browsers can't read the Wi-Fi name (SSID), so the user confirms it and the app remembers.</li>
+          <li><b>Switch to a phone hotspot or mobile data live.</b> The detected type/speed/ping update, the app asks you to re-confirm the network, and on mobile data a red warning appears: <i>“You're on mobile data — this measures your SIM network, not campus Wi-Fi.”</i></li>
+          <li><b>Click 📍 Test my spot.</b> The page reads this laptop's real connection (type, estimated downlink, ping) and tags the report with the selected network. Confirm the spot, rate it Smooth / Okay / Laggy, submit.</li>
+          <li><b>Watch the card update</b> — averages and report count change immediately, the ranking re-sorts, and the spot detail shows the network tag of the latest report. A mobile-data report is tagged but does <b>not</b> change the Wi-Fi averages.</li>
+          <li>Bonus: click <b>“Preview iPhone / Safari fallback”</b> in the sidebar to show the manual-rating mode.</li>
+        </ol>
+        <h3>Acceptance checks</h3>
+        <ul>
+          <li>✅ Ranking changes when the goal changes (Gaming ≠ Download order).</li>
+          <li>✅ A submitted report updates that spot's speed, ping, report count and rank immediately.</li>
+          <li>✅ The connected network is shown in plain words (KIIT Wi-Fi vs hostel / public (RailWire) / general-home / mobile data / other), remembered across refresh, and every report carries its network tag.</li>
+          <li>✅ On mobile data a warning shows and the report does not change the spot's Wi-Fi averages.</li>
+          <li>✅ Works with sample data only — 15 seeded KIIT spots, no backend, no API keys.</li>
+          <li>✅ Fallback banner appears when the Network Information API is missing (or via the preview toggle).</li>
+        </ul>
+        <h3>Honest limitations</h3>
+        <ul>
+          <li>Browsers cannot scan nearby Wi-Fi networks or read signal strength / SSID (the Wi-Fi name) — so the app auto-detects what it can (Wi-Fi / mobile data / ethernet, speed, ping) and asks the user to confirm the network name with one tap. Reports are per-spot, measured from the connected device only.</li>
+          <li>iPhones don't expose the Network Information API, so iOS reports are manual ratings only.</li>
+          <li>Chrome caps its downlink estimate at about 10 Mbps and rounds ping — it's an estimate, not a speed test. You can type a real speed-test result in the Test flow to override it.</li>
+          <li>Seed data is sample data; real accuracy needs many student reports.</li>
+        </ul>
+        <h3>Next steps</h3>
+        <ul>
+          <li>QR codes pasted at each spot for one-tap reporting.</li>
+          <li>A shared backend so reports sync across all students.</li>
+          <li>Time-of-day prediction — “best spot at 2 PM”, not just best spot now.</li>
+          <li>Integration with campus IT network status (planned downtime, dead APs).</li>
+        </ul>
+        <p><a class="btn" href="data:application/octet-stream;base64,IyBCZXN0IFdpLUZpIOKAlCBLSUlUIGNhbXB1cyBXaS1GaSBmaW5kZXIgKHByb3RvdHlwZSkKCkNvbGxlZ2UgV2ktRmkgaXMgZ3JlYXQgaW4gc29tZSBzcG90cyBhbmQgZGVhZCBpbiBvdGhlcnMsIGFuZCBpdCBjaGFuZ2VzIGJ5IHRpbWUKb2YgZGF5IGFuZCBjcm93ZC4gQmVzdCBXaS1GaSBjcm93ZHNvdXJjZXMgV2ktRmkgcXVhbGl0eSBhY3Jvc3MgY2FtcHVzIHNwb3RzIGFuZAp0ZWxscyB5b3UgdGhlIGJlc3Qgc3BvdCBuZWFyIHlvdSBmb3Igd2hhdCB5b3Ugd2FudCB0byBkby4gWW91ciBvd24gZGV2aWNlIGlzIHRoZQpzZW5zb3I6IHRoZSBicm93c2VyIE5ldHdvcmsgSW5mb3JtYXRpb24gQVBJIChgbmF2aWdhdG9yLmNvbm5lY3Rpb25gKSByZXBvcnRzCmNvbm5lY3Rpb24gdHlwZSwgZXN0aW1hdGVkIGRvd25saW5rIHNwZWVkIGFuZCBwaW5nLCBzbyBhIHJlcG9ydCBpcyBtZWFzdXJlZCwKbm90IGd1ZXNzZWQuCgojIyBIb3cgdG8gcnVuCgpPcGVuIHRoZSBwYWdlIGluICoqQ2hyb21lIG9uIGEgbGFwdG9wKiogKGJlc3QgZm9yIHRoZSBsaXZlIGNvbm5lY3Rpb24gcmVhZGluZykuCk5vIGxvZ2luLCBubyBpbnN0YWxsLCBubyBiYWNrZW5kLCBubyBBUEkga2V5cy4gRXZlcnl0aGluZyB3b3JrcyBvZmZsaW5lIGFmdGVyCmZpcnN0IGxvYWQgZXhjZXB0IHRoZSBsaXZlIGNvbm5lY3Rpb24gcmVhZGluZyBpdHNlbGYuCgo+IE5vdGU6IGluIHRoaXMgTXVzZSBhcnRpZmFjdCB0aGUgd2hvbGUgYXBwIHNoaXBzIGFzIG9uZSBzZWxmLWNvbnRhaW5lZAo+IGBpbmRleC5odG1sYCAoSFRNTCArIENTUyArIEpTIGlubGluZSkgaW5zdGVhZCBvZiBzZXBhcmF0ZQo+IGBpbmRleC5odG1sYCAvIGBzdHlsZS5jc3NgIC8gYGFwcC5qc2AgZmlsZXMuIFRoZSBjb2RlIGlzIHBsYWluIHZhbmlsbGEgSlMgd2l0aAo+IG5vIGZyYW1ld29ya3Mgb3IgYnVpbGQgc3RlcCwgc28gaXQgY2FuIGJlIHNwbGl0IGJhY2sgaW50byB0aHJlZSBmaWxlcyBhcy1pcy4KCiMjIENvcmUgdXNlciBqb3VybmV5CgoxLiBQaWNrIGEgZ29hbDog8J+OkyBPbmxpbmUgY2xhc3MgLyDirIfvuI8gRG93bmxvYWQgYmlnIGZpbGUgLyDwn46uIEdhbWluZyAvIPCfjJAgSnVzdCBicm93c2luZy4KMi4gUGljayB5b3VyIGN1cnJlbnQgYnVpbGRpbmcuIFNwb3RzIGFyZSByYW5rZWQgYmVzdC1maXJzdCBmb3IgdGhhdCBnb2FsLCBlYWNoCiAgIHdpdGggYXZnIHNwZWVkIChNYnBzKSwgcGluZyAobXMpLCBjcm93ZCBsZXZlbCwgd2Fsa2luZyBkaXN0YW5jZSBhbmQgYQogICBvbmUtbGluZSByZWFzb24gKCJMb3dlc3QgcGluZyBuZWFyIHlvdeKApiIpLgozLiBDbGljayBhIHNwb3QgY2FyZCBmb3IgZGV0YWlsczogYmVzdC1mb3IgdGFncywgc3BlZWQgYnkgdGltZSBvZiBkYXkKICAgKG1vcm5pbmcgLyBhZnRlcm5vb24gLyBldmVuaW5nKSwgbGFzdCByZXBvcnRlZCB0aW1lLCBudW1iZXIgb2YgcmVwb3J0cywgYW5kCiAgIHRoZSBzY29yZSBicmVha2Rvd24uCjQuIENoZWNrICoqIllvdXIgY29ubmVjdGlvbiDigJQgd2hpY2ggbmV0d29yaz8iKiogKHNpZGViYXIgKyBiYW5uZXIgb24gdG9wKS4gSXQKICAgc2F5cyBpbiBwbGFpbiB3b3JkcyB3aGV0aGVyIHlvdSBhcmUgb24gKipLSUlUIFdpLUZpKiogb3IgYW5vdGhlciBuZXR3b3JrLAogICB3aXRoIHRoZSBicm93c2VyLWRldGVjdGVkIHR5cGUgKFdpLUZpIC8gbW9iaWxlIGRhdGEgLyBldGhlcm5ldCwgd2hlbgogICByZXBvcnRlZCksIGVzdGltYXRlZCBzcGVlZCBhbmQgcGluZywgdXBkYXRpbmcgbGl2ZS4gQnJvd3NlcnMgY2Fubm90IHJlYWQKICAgdGhlIFdpLUZpIG5hbWUgKFNTSUQpLCBzbyBLSUlUIFdpLUZpIGlzIHNlbGVjdGVkIGJ5IGRlZmF1bHQ7IHRhcCBhbm90aGVyIG5ldHdvcmsgb25jZSBpZiBuZWVkZWQg4oCUICoqS0lJVCBXaS1GaSAvIEhvc3RlbAogICBXaS1GaSAvIFB1YmxpYyBXaS1GaSAoZS5nLiBSYWlsV2lyZSkgLyBHZW5lcmFsIC8gaG9tZSBXaS1GaSAvIE1vYmlsZSBkYXRhIC8KICAgT3RoZXIqKiDigJQgYW5kIHRoZSBhcHAgcmVtZW1iZXJzCiAgIGl0IChgbG9jYWxTdG9yYWdlYCkgYW5kIHRhZ3MgZXZlcnkgcmVwb3J0IHdpdGggaXQuIElmIHRoZSBjb25uZWN0aW9uCiAgIGNoYW5nZXMsIHRoZSBhcHAgYXNrcyB5b3UgdG8gcmUtY29uZmlybSB0aGUgbmV0d29yay4KNS4gUmVhY2ggYSBzcG90LCBjbGljayAqKvCfk40gVGVzdCBteSBzcG90Kio6IHRoZSBhcHAgcmVhZHMKICAgYG5hdmlnYXRvci5jb25uZWN0aW9uYCAoZWZmZWN0aXZlVHlwZSwgZG93bmxpbmssIHJ0dCksIHlvdSBjb25maXJtIHRoZQogICBuZXR3b3JrIGFuZCBzcG90IGFuZCByYXRlIHRoZSBleHBlcmllbmNlIChTbW9vdGggLyBPa2F5IC8gTGFnZ3kpLCBhbmQgdGhlCiAgIHNwb3QncyBhdmVyYWdlcyBhbmQgcmFuayB1cGRhdGUgaW1tZWRpYXRlbHk7IHRoZSBzcG90IGRldGFpbCBzaG93cyB0aGUKICAgbGF0ZXN0IHJlcG9ydCdzIG5ldHdvcmsgdGFnLiBSZXBvcnRzIHBlcnNpc3QgaW4gYGxvY2FsU3RvcmFnZWAgb24gdGhpcwogICBkZXZpY2UuICoqT24gbW9iaWxlIGRhdGEqKiBhIHdhcm5pbmcgc2hvd3MgKCJ0aGlzIG1lYXN1cmVzIHlvdXIgU0lNCiAgIG5ldHdvcmssIG5vdCBjYW1wdXMgV2ktRmkiKSBhbmQgdGhlIHJlcG9ydCBpcyB0YWdnZWQgIk1vYmlsZSBkYXRhIiBidXQKICAgZG9lcyAqKm5vdCoqIGNoYW5nZSB0aGUgc3BvdCdzIFdpLUZpIGF2ZXJhZ2VzLgoKIyMgSG93IHJhbmtpbmcgd29ya3MKCkVhY2ggc3BvdCBnZXRzIDDigJMxMDAgc3ViLXNjb3JlcyBmb3Igc3BlZWQsIHBpbmcsIGNyb3dkIGFuZCB3YWxraW5nIGRpc3RhbmNlLApjb21iaW5lZCB3aXRoIGdvYWwtc3BlY2lmaWMgd2VpZ2h0czoKCnwgR29hbCAgICAgICAgICB8IFNwZWVkIHwgUGluZyB8IENyb3dkIHwgRGlzdGFuY2UgfAp8LS0tLS0tLS0tLS0tLS0tfC0tLS0tLS18LS0tLS0tfC0tLS0tLS18LS0tLS0tLS0tLXwKfCBPbmxpbmUgY2xhc3MgIHwgMjUlICAgfCAzNSUgIHwgMzAlICAgfCAxMCUgICAgICB8CnwgRG93bmxvYWQgICAgICB8IDYwJSAgIHwgMTAlICB8IDEwJSAgIHwgMjAlICAgICAgfAp8IEdhbWluZyAgICAgICAgfCAyMCUgICB8IDU1JSAgfCAxMCUgICB8IDE1JSAgICAgIHwKfCBKdXN0IGJyb3dzaW5nIHwgMzAlICAgfCAyMCUgIHwgMTUlICAgfCAzNSUgICAgICB8CgpCYWRnZXM6IPCfn6IgR3JlYXQgKHNjb3JlIOKJpSA3MCksIPCfn6EgT2theSAoNDXigJM2OSksIPCflLQgQXZvaWQgKDwgNDUpLiBBIGJ1aWxkaW5nCm92ZXJ2aWV3IHN0cmlwIHNob3dzIHRoZSBiZXN0IHNwZWVkIGluIGVhY2ggYnVpbGRpbmcgYXQgYSBnbGFuY2UsIGFuZCBhbgppbnNpZ2h0IGxpbmUgc3VtbWFyaXNlcyB0aGUgY2FtcHVzIHBhdHRlcm4gZnJvbSB0aGUgZGF0YSAoZmFzdGVzdCBtb3JuaW5nIHNwb3QsCmx1bmNoIGRpcCwgYmVzdCBzcG90IHRoaXMgcGFydCBvZiB0aGUgZGF5KS4KClNlZWQgZGF0YTogMTUgS0lJVCBzcG90cyDigJQgQ2VudHJhbCBMaWJyYXJ5IGZsb29ycyBhbmQgcmVhZGluZyByb29tIGFubmV4ZSwKQ2FtcHVzIDYvMTQvMjUgY2xhc3Nyb29tcyBhbmQgY29ycmlkb3JzLCBGb29kIENvdXJ0IGluZG9vci9vdXRkb29yLCBLUCBIb3N0ZWwKY29tbW9uIHJvb20sIEF1ZGl0b3JpdW0gbG9iYnkg4oCUIHdpdGggc2FtcGxlIE1icHMsIHBpbmcsIGNyb3dkLCBiZXN0LWZvciB0YWdzLApyZXBvcnQgY291bnRzIGFuZCB0aW1lLW9mLWRheSBwYXR0ZXJucy4KCiMjIDYwLXNlY29uZCBkZW1vIHNjcmlwdAoKMS4gKipQaWNrIPCfjq4gR2FtaW5nKiogKGJ1aWxkaW5nOiBDYW1wdXMgMTQpLiBQb2ludCBhdCAjMSDigJQgbG93ZXN0IHBpbmcgd2lucywKICAgbm90IGhpZ2hlc3Qgc3BlZWQuIFJlYWQgaXRzIHJlYXNvbiBsaW5lIG91dCBsb3VkLgoyLiAqKlN3aXRjaCB0byDirIfvuI8gRG93bmxvYWQgYmlnIGZpbGUuKiogVGhlIHJhbmtpbmcgcmVzaHVmZmxlcyDigJQgbm93IHJhdyBNYnBzCiAgIGxlYWRzIGFuZCBhIGRpZmZlcmVudCBzcG90IHRvcHMgdGhlIGxpc3QuIFNhbWUgZGF0YSwgZGlmZmVyZW50IGdvYWwsCiAgIGRpZmZlcmVudCBhbnN3ZXIuCjMuICoqQ2xpY2sgYW55IHNwb3QgY2FyZC4qKiBTaG93IGJlc3QtZm9yIHRhZ3MsIHNwZWVkIGJ5IHRpbWUgb2YgZGF5LCByZXBvcnQKICAgY291bnQsIGFuZCB0aGUgc2NvcmUgYnJlYWtkb3duLgo0LiAqKlNob3cgIllvdXIgY29ubmVjdGlvbiDigJQgd2hpY2ggbmV0d29yaz8iKiogKipLSUlUIFdpLUZpIGlzIHNlbGVjdGVkIGJ5IGRlZmF1bHQqKjsgdGhlIGJhbm5lcgogICByZWFkcyAiWW91IGFyZSBvbiBLSUlUIFdpLUZpIi4gVGhlbiBzd2l0Y2ggdG8gYSBwaG9uZSBob3RzcG90IC8gbW9iaWxlCiAgIGRhdGEgbGl2ZTogZGV0ZWN0ZWQgdHlwZS9zcGVlZC9waW5nIHVwZGF0ZSwgdGhlIGFwcCBhc2tzIHRvIHJlLWNvbmZpcm0sCiAgIGFuZCBvbiBtb2JpbGUgZGF0YSB0aGUgcmVkIFNJTS1uZXR3b3JrIHdhcm5pbmcgYXBwZWFycy4KNS4gKipDbGljayDwn5ONIFRlc3QgbXkgc3BvdC4qKiBUaGUgcGFnZSByZWFkcyB0aGlzIGxhcHRvcCdzIHJlYWwgY29ubmVjdGlvbgogICAodHlwZSwgZXN0aW1hdGVkIGRvd25saW5rLCBwaW5nKSBhbmQgdGFncyB0aGUgcmVwb3J0IHdpdGggdGhlIHNlbGVjdGVkCiAgIG5ldHdvcmsuIENvbmZpcm0gdGhlIHNwb3QsIHJhdGUgaXQgU21vb3RoIC8gT2theSAvIExhZ2d5LCBzdWJtaXQuCjYuICoqV2F0Y2ggdGhlIGNhcmQgdXBkYXRlKiog4oCUIGF2ZXJhZ2VzIGFuZCByZXBvcnQgY291bnQgY2hhbmdlIGltbWVkaWF0ZWx5LAogICB0aGUgcmFua2luZyByZS1zb3J0cywgYW5kIHRoZSBzcG90IGRldGFpbCBzaG93cyB0aGUgbmV0d29yayB0YWcuIEEKICAgbW9iaWxlLWRhdGEgcmVwb3J0IGRvZXMgbm90IGNoYW5nZSB0aGUgV2ktRmkgYXZlcmFnZXMuCjcuIEJvbnVzOiBjbGljayAqKiJQcmV2aWV3IGlQaG9uZSAvIFNhZmFyaSBmYWxsYmFjayIqKiBpbiB0aGUgc2lkZWJhciB0byBzaG93CiAgIHRoZSBtYW51YWwtcmF0aW5nIG1vZGUgYW5kIGl0cyBiYW5uZXIuCgojIyBBY2NlcHRhbmNlIGNoZWNrcwoKLSBbIF0gUmFua2luZyBjaGFuZ2VzIHdoZW4gdGhlIGdvYWwgY2hhbmdlcyAoR2FtaW5nIG9yZGVyIOKJoCBEb3dubG9hZCBvcmRlcikuCi0gWyBdIEEgc3VibWl0dGVkIHJlcG9ydCB1cGRhdGVzIHRoYXQgc3BvdCdzIHNwZWVkLCBwaW5nLCByZXBvcnQgY291bnQgYW5kCiAgICAgIHJhbmsgaW1tZWRpYXRlbHksIGFuZCBzdXJ2aXZlcyBhIHBhZ2UgcmVmcmVzaCAobG9jYWxTdG9yYWdlKS4KLSBbIF0gQXBwIHdvcmtzIHdpdGggc2FtcGxlIGRhdGEgb25seSDigJQgMTUgc2VlZGVkIHNwb3RzLCBubyBiYWNrZW5kLCBubyBrZXlzLgotIFsgXSBGYWxsYmFjayBiYW5uZXIgYXBwZWFycyB3aGVuIHRoZSBOZXR3b3JrIEluZm9ybWF0aW9uIEFQSSBpcyBtaXNzaW5nCiAgICAgIChpUGhvbmUvU2FmYXJpL0ZpcmVmb3gpLCBvciB2aWEgdGhlICJQcmV2aWV3IGZhbGxiYWNrIiB0b2dnbGUuCi0gWyBdIENvbm5lY3RlZCBuZXR3b3JrIGlzIHNob3duIGluIHBsYWluIHdvcmRzIChLSUlUIFdpLUZpIHZzIGhvc3RlbCAvCiAgICAgIHB1YmxpYyAoUmFpbFdpcmUpIC8gZ2VuZXJhbC1ob21lIC8gbW9iaWxlIGRhdGEgLyBvdGhlciksIHJlbWVtYmVyZWQgYWNyb3NzIHJlZnJlc2gsIGFuZAogICAgICBldmVyeSByZXBvcnQgY2FycmllcyBpdHMgbmV0d29yayB0YWcgKHZpc2libGUgaW4gc3BvdCBkZXRhaWwpLgotIFsgXSBPbiBtb2JpbGUgZGF0YSBhIHdhcm5pbmcgc2hvd3MgYW5kIHRoZSByZXBvcnQgZG9lcyBub3QgY2hhbmdlIHRoZQogICAgICBzcG90J3MgV2ktRmkgYXZlcmFnZXMuCi0gWyBdICJSZXNldCB0byBzYW1wbGUgZGF0YSIgY2xlYXJzIHN1Ym1pdHRlZCByZXBvcnRzIChjb25maXJtZWQgbmV0d29yayBpcwogICAgICBrZXB0KS4KCiMjIExpbWl0YXRpb25zCgotIEJyb3dzZXJzIGNhbm5vdCBzY2FuIG5lYXJieSBXaS1GaSBuZXR3b3JrcyBvciByZWFkIHNpZ25hbCBzdHJlbmd0aCAvIFNTSUQKICAodGhlIFdpLUZpIG5hbWUpIOKAlCBzbyB0aGUgYXBwIGF1dG8tZGV0ZWN0cyB3aGF0IGl0IGNhbiAoY29ubmVjdGlvbiB0eXBlLAogIHNwZWVkLCBwaW5nOyB0eXBlIGlzIG9mdGVuIG5vdCByZXBvcnRlZCBvbiBkZXNrdG9wKSBhbmQgdGhlIHVzZXIgY29uZmlybXMKICB0aGUgbmV0d29yayBuYW1lIHdpdGggb25lIHRhcC4gUmVwb3J0cyBhcmUgcGVyLXNwb3QsIG1lYXN1cmVkIGZyb20gdGhlCiAgY29ubmVjdGVkIGRldmljZSBvbmx5LgotIGlQaG9uZXMgZG9uJ3QgZXhwb3NlIHRoZSBOZXR3b3JrIEluZm9ybWF0aW9uIEFQSSwgc28gaU9TIHJlcG9ydHMgYXJlIG1hbnVhbAogIHJhdGluZ3Mgb25seSAoU21vb3RoIOKJiCA0MCBNYnBzLzI1IG1zLCBPa2F5IOKJiCAxOC81NSwgTGFnZ3kg4omIIDYvMTEwIOKAlAogIGxhYmVsbGVkIGVzdGltYXRlcykuCi0gQ2hyb21lIGNhcHMgaXRzIGRvd25saW5rIGVzdGltYXRlIGF0IGFib3V0IDEwIE1icHMgYW5kIHJvdW5kcyBwaW5nLCBzbyB0aGUKICBicm93c2VyIHJlYWRpbmcgaXMgYSBmbG9vciwgbm90IGEgc3BlZWQgdGVzdC4gVGhlIFRlc3QgZmxvdyBsZXRzIHlvdSB0eXBlIGEKICByZWFsIHNwZWVkLXRlc3QgTWJwcyB0byBvdmVycmlkZSBpdC4KLSBTZWVkIGRhdGEgaXMgc2FtcGxlIGRhdGE7IHJlYWwgYWNjdXJhY3kgbmVlZHMgbWFueSBzdHVkZW50IHJlcG9ydHMuCi0gUmVwb3J0cyBhcmUgc3RvcmVkIHBlci1kZXZpY2UgKGBsb2NhbFN0b3JhZ2VgKSDigJQgdGhleSBkb24ndCBzeW5jIGJldHdlZW4KICBzdHVkZW50cyB5ZXQuCgojIyBOZXh0IHN0ZXBzCgotIFFSIGNvZGVzIHBhc3RlZCBhdCBlYWNoIHNwb3QgZm9yIG9uZS10YXAgcmVwb3J0aW5nLgotIEEgc2hhcmVkIGJhY2tlbmQgc28gcmVwb3J0cyBzeW5jIGFjcm9zcyBhbGwgc3R1ZGVudHMuCi0gVGltZS1vZi1kYXkgcHJlZGljdGlvbiDigJQgImJlc3Qgc3BvdCBhdCAyIFBNIiwgbm90IGp1c3QgYmVzdCBzcG90IG5vdy4KLSBJbnRlZ3JhdGlvbiB3aXRoIGNhbXB1cyBJVCBuZXR3b3JrIHN0YXR1cyAocGxhbm5lZCBkb3dudGltZSwgZGVhZCBBUHMpLgo=" download>⬇ Download README.md</a></p>
+      </div>
+    </details>
+
+    <footer>
+      Sample data for the prototype — speeds and pings are seeded examples, not live campus measurements, until students report.
+      Reports you submit are saved in this browser only (localStorage) and tagged with the network you confirmed
+      (KIIT Wi-Fi, hostel, public Wi-Fi like RailWire, general/home Wi-Fi, mobile data or other); mobile-data reports never change Wi-Fi averages.
+      Browsers can't scan nearby Wi-Fi or read the Wi-Fi name (SSID), and iPhones don't expose the connection API,
+      so iOS reports are manual ratings only.
+    </footer>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
